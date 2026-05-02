@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Shahid Chaudhari | FM & Asset Strategy Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2B4A;
+    --navy2: #243559;
+    --gold: #B8922A;
+    --gold-light: #D4A84B;
+    --gold-pale: #F5EDD8;
+    --cream: #FAF7F2;
+    --cream2: #F2EDE4;
+    --cream3: #E0D8CC;
+    --text: #1A1A2E;
+    --text-mid: #4A4A5E;
+    --text-muted: #7A7A8E;
+    --white: #FFFFFF;
+    --border: rgba(26,43,74,0.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 5rem;
+    background: rgba(250,247,242,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1rem; letter-spacing: 0.2em; color: var(--navy); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--navy); }
+
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1.1fr 0.9fr;
+    padding-top: 80px; background: var(--white); position: relative; overflow: hidden;
+  }
+  .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--navy), var(--gold), var(--navy)); }
+
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 5rem 5rem; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; font-weight: 500; }
+  .hero-eyebrow::before { content: ''; width: 36px; height: 2px; background: var(--gold); }
+
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 4.5vw, 5rem); font-weight: 300; line-height: 1.05; margin-bottom: 1.8rem; color: var(--navy); }
+  h1 em { font-style: italic; color: var(--gold); }
+
+  .hero-sub { font-size: 1rem; color: var(--text-mid); line-height: 1.8; max-width: 440px; margin-bottom: 3rem; font-weight: 300; }
+  .hero-stats { display: flex; gap: 3rem; margin-bottom: 3rem; padding: 2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; color: var(--navy); line-height: 1; }
+  .stat-label { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.3rem; }
+  .hero-cta { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+  .btn-primary { background: var(--navy); color: var(--white); padding: 0.9rem 2.4rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.3s; border: 2px solid var(--navy); }
+  .btn-primary:hover { background: var(--navy2); transform: translateY(-2px); }
+  .btn-outline { border: 2px solid var(--gold); color: var(--gold); padding: 0.9rem 2.4rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.3s; background: transparent; }
+  .btn-outline:hover { background: var(--gold-pale); transform: translateY(-2px); }
+
+  .hero-right { background: var(--cream); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .hero-pattern { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.5; }
+  .hero-card { position: relative; z-index: 2; background: var(--white); border: 1px solid var(--cream3); padding: 3rem; width: 340px; box-shadow: 0 20px 60px rgba(26,43,74,0.08); }
+  .hero-card-badge { position: absolute; top: -14px; right: 1.5rem; background: var(--gold); color: var(--white); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.9rem; font-weight: 500; }
+  .hero-card-top { width: 52px; height: 52px; background: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+  .hero-card-top svg { color: white; }
+  .hero-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--navy); margin-bottom: 0.5rem; }
+  .hero-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; }
+  .hero-card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .hcs-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold); font-weight: 300; line-height: 1; }
+  .hcs-lbl { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+
+  section { padding: 7rem 5rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; font-weight: 500; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::after { content: ''; width: 40px; height: 2px; background: var(--gold); }
+  h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--navy); margin-bottom: 1.5rem; }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .about { background: var(--cream); display: grid; grid-template-columns: 1fr 1.3fr; gap: 6rem; align-items: start; }
+  .about-body { font-size: 0.95rem; color: var(--text-mid); line-height: 1.9; font-weight: 300; margin-bottom: 1.5rem; }
+  .about-certs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .cert-tag { background: var(--white); border: 1px solid var(--cream3); color: var(--navy); padding: 0.35rem 0.9rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+  .competency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--cream3); }
+  .comp-item { background: var(--white); padding: 1.8rem; transition: background 0.3s; }
+  .comp-item:hover { background: var(--gold-pale); }
+  .comp-icon { width: 28px; height: 28px; margin-bottom: 0.8rem; color: var(--gold); }
+  .comp-title { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--navy); }
+  .comp-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+
+  .services { background: var(--white); }
+  .services-intro { max-width: 560px; margin-bottom: 4rem; }
+  .services-intro p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card { background: var(--cream); padding: 2.5rem; border: 1px solid var(--cream3); border-top: 3px solid transparent; transition: all 0.35s; }
+  .service-card:hover { border-top-color: var(--gold); background: var(--white); box-shadow: 0 12px 40px rgba(26,43,74,0.07); transform: translateY(-4px); }
+  .service-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--cream3); line-height: 1; margin-bottom: 1.2rem; transition: color 0.35s; }
+  .service-card:hover .service-num { color: var(--gold-pale); }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 0.7rem; color: var(--navy); }
+  .service-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.8; font-weight: 300; margin-bottom: 1.5rem; }
+  .service-list { list-style: none; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+  .service-list li { font-size: 0.75rem; color: var(--text-mid); padding: 0.3rem 0 0.3rem 1rem; position: relative; }
+  .service-list li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.65rem; }
+
+  .projects { background: var(--navy); }
+  .projects h2 { color: var(--white); }
+  .projects h2 em { color: var(--gold-light); }
+  .projects .section-label { color: var(--gold-light); }
+  .projects .section-label::after { background: var(--gold-light); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.07); margin-top: 3rem; }
+  .project-item { background: var(--navy); padding: 2.5rem; transition: background 0.3s; }
+  .project-item:hover { background: var(--navy2); }
+  .project-sector { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.7rem; font-weight: 500; }
+  .project-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 0.6rem; color: var(--white); }
+  .project-detail { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300; }
+
+  .experience { background: var(--cream); }
+  .timeline { margin-top: 3rem; position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold), var(--cream3)); }
+  .timeline-item { position: relative; padding-left: 3rem; padding-bottom: 3.5rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -5px; top: 7px; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; border: 2px solid var(--cream); }
+  .timeline-period { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.4rem; font-weight: 500; }
+  .timeline-role { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--navy); margin-bottom: 0.2rem; }
+  .timeline-org { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-weight: 300; }
+  .timeline-points { list-style: none; }
+  .timeline-points li { font-size: 0.83rem; color: var(--text-mid); padding: 0.3rem 0 0.3rem 1.2rem; position: relative; line-height: 1.6; font-weight: 300; }
+  .timeline-points li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  .clients { background: var(--white); text-align: center; padding: 5rem; }
+  .clients h2 { margin-bottom: 0.5rem; }
+  .clients-sub { font-size: 0.9rem; color: var(--text-muted); font-weight: 300; margin-bottom: 3rem; }
+  .clients-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; max-width: 860px; margin: 0 auto; }
+  .client-badge { border: 1px solid var(--cream3); background: var(--cream); color: var(--text-mid); padding: 0.6rem 1.5rem; font-size: 0.8rem; letter-spacing: 0.06em; transition: all 0.3s; }
+  .client-badge:hover { border-color: var(--gold); color: var(--navy); background: var(--gold-pale); }
+
+  .contact { background: var(--cream); display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start; }
+  .contact-info p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.8; font-weight: 300; margin-bottom: 2.5rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-row { display: flex; align-items: center; gap: 1rem; }
+  .contact-row-icon { width: 40px; height: 40px; background: var(--white); border: 1px solid var(--cream3); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
+  .contact-row-text { font-size: 0.88rem; color: var(--text-mid); font-weight: 300; }
+  .contact-row-text a { color: var(--navy); text-decoration: none; transition: color 0.3s; }
+  .contact-row-text a:hover { color: var(--gold); }
+
+  .contact-form-wrap { background: var(--white); border: 1px solid var(--cream3); padding: 3rem; box-shadow: 0 8px 30px rgba(26,43,74,0.05); }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--navy); margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+  .form-group input, .form-group textarea, .form-group select { background: var(--cream); border: 1px solid var(--cream3); color: var(--text); padding: 0.8rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 300; outline: none; transition: border-color 0.3s; resize: vertical; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); background: var(--white); }
+  .form-group textarea { min-height: 110px; }
+  .form-submit { background: var(--navy); color: var(--white); border: none; padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.3s; align-self: flex-start; }
+  .form-submit:hover { background: var(--navy2); transform: translateY(-2px); }
+  .form-success { display: none; background: #EAF7F0; border: 1px solid #A3D9B8; padding: 1rem 1.2rem; font-size: 0.84rem; color: #2D7A52; margin-top: 0.5rem; }
+
+  footer { background: var(--navy); padding: 2.5rem 5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; letter-spacing: 0.2em; color: var(--white); text-transform: uppercase; }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 0.08em; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 2rem 4rem; }
+    section { padding: 4rem 2rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    .clients { padding: 4rem 2rem; }
+    .competency-grid { grid-template-columns: 1fr; }
+    .contact-form-wrap { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MSC Consulting</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">FM & Asset Strategy Consultant</div>
+    <h1>Mohammed<br>Shahid<br><em>Chaudhari</em></h1>
+    <p class="hero-sub">Strategic Facilities Management & Asset Lifecycle Leader with 15+ years shaping infrastructure operations across the Middle East and South Asia.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-number">15+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-number">AED 500M+</div><div class="stat-label">Portfolio Value</div></div>
+      <div class="stat-item"><div class="stat-number">GCC</div><div class="stat-label">& South Asia</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Engage a Consultant</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-card">
+      <div class="hero-card-badge">Available for Engagements</div>
+      <div class="hero-card-top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+      </div>
+      <h3>Facilities Management & Asset Strategy</h3>
+      <p>Trusted by governments, developers, and infrastructure investors across the GCC for over 15 years.</p>
+      <div class="hero-card-stats">
+        <div class="hcs-item"><div class="hcs-num">12+</div><div class="hcs-lbl">Major Clients</div></div>
+        <div class="hcs-item"><div class="hcs-num">PMP®</div><div class="hcs-lbl">Certified</div></div>
+        <div class="hcs-item"><div class="hcs-num">ISO</div><div class="hcs-lbl">41001 Aligned</div></div>
+        <div class="hcs-item"><div class="hcs-num">8+</div><div class="hcs-lbl">Asset Sectors</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-left fade-in">
+    <div class="section-label">About</div>
+    <h2>Infrastructure Expertise.<br><em>Strategic Clarity.</em></h2>
+    <p class="about-body">With over 15 years of experience across the Middle East and South Asia, I help governments, developers, and infrastructure investors unlock long-term value from their built assets. My work spans FM solution design, lifecycle cost modelling, PPP bid leadership, and operational transition strategies for some of the region's most complex facilities.</p>
+    <p class="about-body">From flagship cultural landmarks to industrial cities and aviation assets, I bring rigorous financial discipline, technical depth, and stakeholder alignment to every engagement.</p>
+    <div class="about-certs">
+      <span class="cert-tag">PMP®</span><span class="cert-tag">PRINCE2®</span><span class="cert-tag">ISO 41001</span><span class="cert-tag">ISO 45001</span><span class="cert-tag">ILM Leadership</span><span class="cert-tag">MEFMA</span><span class="cert-tag">SFMA</span><span class="cert-tag">IWFM</span>
+    </div>
+  </div>
+  <div class="about-right fade-in">
+    <div class="competency-grid">
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <div class="comp-title">OPEX / Lifecycle Modelling</div>
+        <div class="comp-desc">Long-term financial planning across CAPEX and operational cost horizons for asset-heavy portfolios.</div>
+      </div>
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        <div class="comp-title">FM Solution Design</div>
+        <div class="comp-desc">End-to-end service model development aligned with operational requirements and governance standards.</div>
+      </div>
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <div class="comp-title">Risk & Compliance</div>
+        <div class="comp-desc">ISO 41001 and HSE governance frameworks ensuring operational resilience and regulatory alignment.</div>
+      </div>
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <div class="comp-title">Asset Transition</div>
+        <div class="comp-desc">Seamless handover from construction to operations with robust asset registers and maintenance regimes.</div>
+      </div>
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <div class="comp-title">Stakeholder Management</div>
+        <div class="comp-desc">Board-level advisory and multi-party coordination across government entities, developers, and investors.</div>
+      </div>
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div class="comp-title">Value Engineering</div>
+        <div class="comp-desc">Cost optimisation and scope rationalisation resolving cost exposures across multi-million AED projects.</div>
+      </div>
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        <div class="comp-title">Digital FM Strategy</div>
+        <div class="comp-desc">CAFM implementation, predictive maintenance, and data-driven operational performance monitoring.</div>
+      </div>
+      <div class="comp-item">
+        <svg class="comp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div class="comp-title">PPP & BOT Advisory</div>
+        <div class="comp-desc">End-to-end bid leadership for PPP and long-term infrastructure concession environments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-label">Services</div>
+  <div class="services-intro">
+    <h2>What I Deliver<br>for Your Organisation</h2>
+    <p>Tailored FM consulting engagements for government bodies, developers, infrastructure investors, and asset managers across the GCC and beyond.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-num">01</div>
+      <div class="service-title">FM Strategy & Solution Design</div>
+      <div class="service-desc">Comprehensive facilities management frameworks designed to maximise operational efficiency and asset longevity across complex, multi-asset portfolios.</div>
+      <ul class="service-list"><li>FM operating model development</li><li>Service specification & scope definition</li><li>Governance & performance frameworks</li><li>ISO 41001 alignment</li></ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">02</div>
+      <div class="service-title">Lifecycle Cost Modelling</div>
+      <div class="service-desc">Data-driven financial models that support investment decisions, infrastructure bids, and long-term operational planning for asset-heavy facilities.</div>
+      <ul class="service-list"><li>OPEX & CAPEX lifecycle planning</li><li>Replacement cost forecasting</li><li>PPP / BOT bid financial modelling</li><li>Value engineering & cost optimisation</li></ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">03</div>
+      <div class="service-title">Operational Transition & Mobilisation</div>
+      <div class="service-desc">Structured handover strategies ensuring seamless transition from construction to operations for large-scale developments and public infrastructure.</div>
+      <ul class="service-list"><li>Asset register & condition surveys</li><li>Maintenance regime design</li><li>Team mobilisation & training</li><li>CAFM platform implementation</li></ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">04</div>
+      <div class="service-title">Infrastructure Bid Consultancy</div>
+      <div class="service-desc">Technical FM advisory for PPP, BOT, and concession-based infrastructure bids, ensuring competitive, compliant, and winning submissions.</div>
+      <ul class="service-list"><li>Technical FM bid writing</li><li>Bid strategy & solution shaping</li><li>Pricing strategy & benchmarking</li><li>Client engagement & presentations</li></ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">05</div>
+      <div class="service-title">Critical Infrastructure Operations</div>
+      <div class="service-desc">Specialist advisory for high-complexity environments including data centres, MV systems, airports, BMS, and industrial critical infrastructure.</div>
+      <ul class="service-list"><li>Critical systems operational review</li><li>Uptime & resilience strategies</li><li>Predictive maintenance frameworks</li><li>Emergency response planning</li></ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">06</div>
+      <div class="service-title">HSE & Quality Compliance</div>
+      <div class="service-desc">Safety management systems and quality assurance frameworks aligned with international standards for built environment operations.</div>
+      <ul class="service-list"><li>ISO 45001 compliance advisory</li><li>Health & safety audit programmes</li><li>Environmental management strategy</li><li>Regulatory compliance frameworks</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-label">Key Projects</div>
+  <h2>Landmark Projects<br><em>Across the Region</em></h2>
+  <div class="projects-grid">
+    <div class="project-item fade-in"><div class="project-sector">Leisure & Culture · KSA</div><div class="project-name">ITHRA – King Abdulaziz Center for World Culture</div><div class="project-detail">FM strategy and solution design for Saudi Arabia's flagship cultural complex including museums, theatres, research facilities, and innovation spaces.</div></div>
+    <div class="project-item fade-in"><div class="project-sector">Industrial · KSA</div><div class="project-name">King Salman Energy Park (SPARK)</div><div class="project-detail">Shaped the technical FM bid for industrial and logistics assets, focusing on critical infrastructure and long-term operational viability.</div></div>
+    <div class="project-item fade-in"><div class="project-sector">Oil & Gas · KSA</div><div class="project-name">Saudi Aramco Exploration Core Laboratories</div><div class="project-detail">Developed competitive FM solution for a highly technical and critical environment, aligning with stringent Saudi Aramco specifications.</div></div>
+    <div class="project-item fade-in"><div class="project-sector">Heritage · KSA</div><div class="project-name">Diriyah Company – VVIP Asset, Riyadh</div><div class="project-detail">Developed winning FM solution and led mobilisation of FM services for this iconic flagship asset in Riyadh.</div></div>
+    <div class="project-item fade-in"><div class="project-sector">Government · UAE</div><div class="project-name">Public Realm O&M, Saadiyat Island</div><div class="project-detail">Spearheaded the transition and mobilisation strategy for this large-scale government project, ensuring seamless handover from development to operations.</div></div>
+    <div class="project-item fade-in"><div class="project-sector">Commercial · UAE</div><div class="project-name">ADGM Square & Al Maryah Tower</div><div class="project-detail">FM operations and asset lifecycle strategy for premium commercial towers in Abu Dhabi's international financial centre.</div></div>
+    <div class="project-item fade-in"><div class="project-sector">Retail · UAE & Oman</div><div class="project-name">Yas Mall · World Trade Center · Muscat Mall</div><div class="project-detail">Large-scale retail and mixed-use facility management supporting high visitor volumes and complex MEP environments.</div></div>
+    <div class="project-item fade-in"><div class="project-sector">Residential & Community · UAE</div><div class="project-name">Nurai Island · Noya · Jumeirah Golf Estate</div><div class="project-detail">Community and residential FM strategy across high-value Aldar-managed and private villa communities.</div></div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Career <em>Timeline</em></h2>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Sept 2019 – Present</div>
+      <div class="timeline-role">Associate Director – Facilities Management</div>
+      <div class="timeline-org">Khidmah LLC, Aldar Estates — UAE & Saudi Arabia</div>
+      <ul class="timeline-points">
+        <li>Strategic leadership for FM solution development, lifecycle costing, and operational planning across major GCC infrastructure and real estate projects.</li>
+        <li>Led end-to-end FM solution development for Saudi Aramco, SPARK industrial city, and Tanfeethi airport lounges — supporting AED 500M+ asset portfolios.</li>
+        <li>Conducted value engineering and cost optimisation exercises, resolving cost exposure exceeding SAR 8M across projects.</li>
+        <li>Technical advisor to Aldar, Aramco, and ECDA — presenting board-level operational and financial investment strategies.</li>
+        <li>Implemented data-driven FM frameworks using CAFM platforms and asset analytics, improving operational resilience.</li>
+      </ul>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Feb 2015 – Aug 2019</div>
+      <div class="timeline-role">Senior Manager – Facilities & Contracts</div>
+      <div class="timeline-org">Qurum Business Group — UAE & Oman</div>
+      <ul class="timeline-points">
+        <li>Led regional FM operations managing multi-asset portfolios for Dubai Customs, Majid Al Futtaim, First Abu Dhabi Bank, and Dubai Parks.</li>
+        <li>Regional mobilisation and transition planning for new contracts and infrastructure assets.</li>
+        <li>Implemented CAFM platforms improving response time and operational transparency.</li>
+        <li>Delivered preventive maintenance programmes improving asset uptime and reducing emergency failures.</li>
+      </ul>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Oct 2009 – Jan 2015</div>
+      <div class="timeline-role">Early Career – Aviation & Aerospace Engineering</div>
+      <div class="timeline-org">India (Indian Aerospace & Engineering · Indamer Aviation · Pawan Hans Helicopters)</div>
+      <ul class="timeline-points">
+        <li>Mechanical Maintenance Lead, Mechanical Technician, and Maintenance Trainee Technician roles across India's aviation sector.</li>
+        <li>Foundation in critical mechanical systems, safety standards, and high-precision maintenance environments.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="clients">
+  <div class="section-label" style="justify-content:center;">Clients & Partners</div>
+  <h2>Trusted by the Region's Leaders</h2>
+  <p class="clients-sub">A track record of advisory engagements with governments, investors, and leading corporates across the GCC.</p>
+  <div class="clients-row">
+    <span class="client-badge">Saudi Aramco</span><span class="client-badge">ADNOC</span><span class="client-badge">Aldar</span><span class="client-badge">Abu Dhabi Investment Office</span><span class="client-badge">Abu Dhabi Dept. of Education & Knowledge</span><span class="client-badge">Dubai Customs</span><span class="client-badge">Musanada</span><span class="client-badge">Abu Dhabi Police GHQ</span><span class="client-badge">Majid Al Futtaim</span><span class="client-badge">First Abu Dhabi Bank</span><span class="client-badge">Diriyah Company</span><span class="client-badge">ECDA</span>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-info fade-in">
+    <div class="section-label">Contact</div>
+    <h2>Let's Work<br><em>Together</em></h2>
+    <p>Available for consulting engagements across the GCC and South Asia — from short advisory assignments to long-term strategic partnerships with governments, developers, and infrastructure investors.</p>
+    <div class="contact-details">
+      <div class="contact-row"><div class="contact-row-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div class="contact-row-text"><a href="mailto:shahid.ame@gmail.com">shahid.ame@gmail.com</a></div></div>
+      <div class="contact-row"><div class="contact-row-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div class="contact-row-text"><a href="tel:+971504283628">+971 50 428 3628</a></div></div>
+      <div class="contact-row"><div class="contact-row-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="contact-row-text">Yas Island, Abu Dhabi, UAE</div></div>
+      <div class="contact-row"><div class="contact-row-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></div><div class="contact-row-text"><a href="https://linkedin.com" target="_blank">LinkedIn Profile</a></div></div>
+    </div>
+  </div>
+  <div class="fade-in">
+    <div class="contact-form-wrap">
+      <div class="form-title">Send an Enquiry</div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Ahmed"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Al Mansouri"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@organisation.com"></div>
+        <div class="form-group"><label>Organisation</label><input type="text" placeholder="Company or Government Entity"></div>
+        <div class="form-group">
+          <label>Service Area</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>FM Strategy & Solution Design</option>
+            <option>Lifecycle Cost Modelling</option>
+            <option>Operational Transition & Mobilisation</option>
+            <option>Infrastructure Bid Consultancy</option>
+            <option>Critical Infrastructure Operations</option>
+            <option>HSE & Quality Compliance</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Briefly describe your project or requirement..."></textarea></div>
+        <button class="form-submit" onclick="handleSubmit()">Send Enquiry</button>
+        <div class="form-success" id="formSuccess">✓ Message sent — I'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Mohammed Shahid Chaudhari</div>
+  <div class="footer-copy">© 2025 MSC Consulting. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="mailto:shahid.ame@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function handleSubmit() {
+    const inputs = document.querySelectorAll('.contact-form input, .contact-form textarea, .contact-form select');
+    let valid = true;
+    inputs.forEach(i => { if (!i.value.trim()) valid = false; });
+    if (!valid) { alert('Please fill in all fields.'); return; }
+    document.getElementById('formSuccess').style.display = 'block';
+    inputs.forEach(i => i.value = '');
+    setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 5000);
+  }
+
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id]');
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#B8922A' : '';
+    });
+  });
+</script>
+</body>
+</html>
